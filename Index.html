@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Princess Afifi 🌹</title>
+
+<script type="module"
+src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  overflow:hidden;
+  background:radial-gradient(circle at center,#451020,#13050d 65%,#050207);
+  color:#ffe4eb;
+  font-family:Georgia,serif;
+}
+
+header {
+  text-align:center;
+  padding:25px 10px 0;
+}
+
+h1 {
+  font-size:clamp(28px,6vw,45px);
+  font-weight:normal;
+  letter-spacing:4px;
+  color:#ffc0d0;
+  text-shadow:0 0 20px #ff1744;
+  margin:0;
+}
+
+header p {
+  font-size:10px;
+  letter-spacing:3px;
+  color:#e9a2b4;
+}
+
+model-viewer {
+  display:block;
+  width:100%;
+  height:72vh;
+  background:transparent;
+  --poster-color:transparent;
+}
+
+.controls {
+  position:fixed;
+  bottom:20px;
+  left:0;
+  width:100%;
+  text-align:center;
+}
+
+button {
+  background:#501329;
+  border:1px solid #e77d99;
+  color:white;
+  padding:11px 19px;
+  border-radius:25px;
+  margin:4px;
+  font-size:13px;
+}
+
+#language {
+  color:#ffc0d0;
+  font-size:17px;
+  margin-bottom:12px;
+}
+
+#counter {
+  font-size:11px;
+  color:#d99aaa;
+  letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>My Princess 🌹</h1>
+  <p>143 LANGUAGES · ONE SPECIAL PERSON</p>
+</header>
+
+<model-viewer
+  id="rose"
+  src="https://cdn.mint.gg/owned-artifacts/1af367d449cb54fccf36cea410f2e094dd6c1a5b68f9b3d8be753246015f0b52"
+  alt="A single realistic red rose with layered petals and green stem"
+  camera-controls
+  touch-action="pan-y"
+  auto-rotate
+  auto-rotate-delay="3000"
+  rotation-per-second="8deg"
+  shadow-intensity="1.2"
+  exposure="1.2"
+  environment-image="neutral"
+  camera-orbit="35deg 75deg 2.8m"
+  field-of-view="35deg"
+  min-camera-orbit="auto auto 1m"
+  max-camera-orbit="auto auto 5m"
+  interaction-prompt="auto">
+</model-viewer>
+
+<div class="controls">
+  <div id="language">My Princess ♥</div>
+  <div id="counter">ENGLISH</div>
+  <button onclick="previous()">Previous</button>
+  <button onclick="resetRose()">Reset Rose</button>
+  <button onclick="next()">Next Language</button>
+</div>
+
+<script>
+const languages = [
+["English","My Princess"],
+["Urdu","میری شہزادی"],
+["Arabic","أميرتي"],
+["Persian","شاهزاده من"],
+["Hindi","मेरी राजकुमारी"],
+["Bengali","আমার রাজকুমারী"],
+["Punjabi","ਮੇਰੀ ਰਾਜਕੁਮਾਰੀ"],
+["Pashto","زما شهزادګۍ"],
+["Turkish","Prensesim"],
+["French","Ma princesse"],
+["Spanish","Mi princesa"],
+["Portuguese","Minha princesa"],
+["Italian","La mia principessa"],
+["German","Meine Prinzessin"],
+["Chinese","我的公主"],
+["Japanese","私のお姫様"],
+["Korean","나의 공주님"],
+["Russian","Моя принцесса"],
+["Greek","Η πριγκίπισσά μου"],
+["Thai","เจ้าหญิงของฉัน"],
+["Nepali","मेरी राजकुमारी"],
+["Tamil","என் இளவரசி"],
+["Telugu","నా యువరాణి"],
+["Gujarati","મારી રાજકુમારી"],
+["Malayalam","എന്റെ രാജകുമാരി"],
+["Swahili","Binti mfalme wangu"],
+["Indonesian","Putri saya"],
+["Malay","Puteri saya"],
+["Filipino","Prinsesa ko"],
+["Dutch","Mijn prinses"],
+["Polish","Moja księżniczka"],
+["Romanian","Prințesa mea"],
+["Swedish","Min prinsessa"],
+["Ukrainian","Моя принцеса"],
+["Hebrew","הנסיכה שלי"],
+["Armenian","Իմ արքայադուստրը"],
+["Georgian","ჩემი პრინცესა"],
+["Sinhala","මගේ කුමරිය"],
+["Mongolian","Миний гүнж"],
+["Kazakh","Менің ханшайымым"],
+["Uzbek","Mening malikamsan"]
+];
+
+let index=0;
+
+function display(){
+ const item=languages[index];
+ document.getElementById("language").textContent=item[1];
+ document.getElementById("counter").textContent=
+ item[0].toUpperCase()+" · "+(index+1)+" / "+languages.length;
+}
+
+function next(){
+ index=(index+1)%languages.length;
+ display();
+}
+
+function previous(){
+ index=(index-1+languages.length)%languages.length;
+ display();
+}
+
+function resetRose(){
+ const rose=document.getElementById("rose");
+ rose.cameraOrbit="35deg 75deg 2.8m";
+ rose.fieldOfView="35deg";
+ rose.resetTurntableRotation();
+ index=0;
+ display();
+}
+
+display();
+</script>
+
+</body>
+</html>
